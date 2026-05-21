@@ -1,0 +1,15 @@
+# Scenario A — Single BS Failure, 1 UAV deployed
+extends: default.yaml
+scenario:
+  name: scenario_a_single_bs_failure
+  description: "1 of 5 BSs fails; 1 UAV deployed"
+simulation:
+  duration_sec: 300
+network:
+  num_base_stations: 5
+  num_uavs: 1
+failures:
+  events:
+    - type: bs_failure
+      time_sec: 60
+      node_id: 2

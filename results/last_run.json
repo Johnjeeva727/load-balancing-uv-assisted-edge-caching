@@ -1,0 +1,15 @@
+{
+  "avg_latency_ms": 110.75793888888889,
+  "p95_latency_ms": 112.26466666666666,
+  "avg_cache_hit_ratio": 0.0,
+  "avg_coverage_ratio": 0.5809066666666667,
+  "avg_throughput_mbps": 4166.899795580769,
+  "throughput_ratio_vs_baseline": 0.8205948824469759,
+  "recovery_time_sec": -1.0,
+  "cache_hit_ratio": 0.0,
+  "total_handoffs": 710,
+  "handoff_rate_per_ue_min": 0.142,
+  "load_variance": 0.18071180555555558,
+  "uv_deployed": 3,
+  "scenario": "scenario_b_mass_failure"
+}

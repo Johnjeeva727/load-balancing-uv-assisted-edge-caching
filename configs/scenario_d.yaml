@@ -1,0 +1,9 @@
+# Scenario D — High Mobility Users (disaster evacuees)
+extends: default.yaml
+scenario:
+  name: scenario_d_high_mobility
+  description: "Rapidly moving users; frequent handoff stress test"
+users:
+  mobility_model: random_waypoint
+  max_speed_mps: 8.0
+  pause_sec: 0

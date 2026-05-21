@@ -1,0 +1,18 @@
+# Scenario C — Progressive Failure over 10 minutes
+extends: default.yaml
+scenario:
+  name: scenario_c_progressive_failure
+  description: "BSs fail one by one; system adapts continuously"
+simulation:
+  duration_sec: 600
+failures:
+  events:
+    - type: bs_failure
+      time_sec: 120
+      node_id: 4
+    - type: bs_failure
+      time_sec: 240
+      node_id: 2
+    - type: bs_failure
+      time_sec: 360
+      node_id: 0

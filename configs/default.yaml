@@ -1,0 +1,45 @@
+# Default simulation parameters — UV-Assisted Edge Caching System
+simulation:
+  duration_sec: 600
+  tick_sec: 1.0
+  seed: 42
+
+network:
+  num_users: 500
+  num_base_stations: 5
+  num_uavs: 3
+  num_ugvs: 2
+  bs_coverage_m: 500
+  uav_coverage_m: 200
+  ugv_coverage_m: 100
+  uav_altitude_m: 100
+  frequency_ghz: 3.5
+
+load_balancer:
+  algorithm: weighted_round_robin
+  max_load_ratio: 0.85
+  handoff_cooldown_sec: 30
+  lyapunov_V: 10.0
+
+caching:
+  policy: lru
+  cache_size_per_uv: 50
+  zipf_alpha: 1.2
+  num_content_items: 1000
+  proactive: true
+
+uav:
+  max_speed_horizontal_mps: 15
+  max_speed_vertical_mps: 5
+  battery_mission_min: 30
+  deployment_threshold_load: 0.75
+
+qos:
+  sinr_threshold_db: 5.0
+  target_latency_ms: 50
+  target_cache_hit_ratio: 0.70
+
+failures:
+  detection_interval_sec: 2
+  heartbeat_timeout_sec: 5
+  recovery_target_sec: 60

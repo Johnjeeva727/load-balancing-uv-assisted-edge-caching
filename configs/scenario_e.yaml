@@ -1,0 +1,7 @@
+# Scenario E — Cache Effectiveness (with vs without caching)
+extends: scenario_b.yaml
+scenario:
+  name: scenario_e_cache_comparison
+  description: "Compare system WITH and WITHOUT edge caching under mass failure"
+caching:
+  compare_modes: [enabled, disabled]
