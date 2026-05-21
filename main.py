@@ -38,11 +38,47 @@ SCENARIOS = {
 }
 
 
-def run_simulation(config_path: str, caching_enabled: bool = True) -> dict:
+def run_simulation(
+    config_path: str,
+    caching_enabled: bool = True,
+    uavs: int = None,
+    sim_time: int = None,
+    user_density: str = None
+) -> dict:
+
     config = load_config(config_path)
+
+    # Dynamic dashboard overrides
+
+    if uavs:
+        config["network"]["num_uavs"] = uavs
+
+    if sim_time:
+        config["simulation"]["duration"] = sim_time
+
+    if user_density:
+
+        if user_density == "Low":
+            config["network"]["num_users"] = 20
+
+        elif user_density == "Medium":
+            config["network"]["num_users"] = 50
+
+        else:
+            config["network"]["num_users"] = 100
+
     engine = SimulationEngine(config)
+
     engine.cache_manager.enabled = caching_enabled
+
     results = engine.run()
+
+    # Add dashboard parameters to results
+
+    results["uav_count"] = uavs
+    results["simulation_time"] = sim_time
+    results["user_density"] = user_density
+
     return results
 
 
@@ -127,6 +163,14 @@ def main() -> None:
                         help="Output directory for results")
     parser.add_argument("--no-cache", action="store_true",
                         help="Disable edge caching")
+    parser.add_argument("--uavs", type=int, help="Number of UAVs")
+
+    parser.add_argument("--sim-time", type=int,
+                        help="Simulation duration")
+
+    parser.add_argument("--user-density", type=str,
+                        choices=["Low", "Medium", "High"],
+                        help="User density level")
     args = parser.parse_args()
 
     if args.config:
@@ -144,7 +188,13 @@ def main() -> None:
         return
 
     logger.info("Running simulation: %s", config_path)
-    results = run_simulation(config_path, caching_enabled=not args.no_cache)
+    results = run_simulation(
+    config_path,
+    caching_enabled=not args.no_cache,
+    uavs=args.uavs,
+    sim_time=args.sim_time,
+    user_density=args.user_density
+)
 
     print("\n=== Simulation Results ===")
     for k, v in results.items():
